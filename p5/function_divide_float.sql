@@ -1,0 +1,12 @@
+DELIMITER $$
+
+CREATE DEFINER=`root`@`%` FUNCTION `divide_float`(a FLOAT, b FLOAT) RETURNS float
+    DETERMINISTIC
+BEGIN
+    IF b = 0 THEN
+        RETURN NULL;
+    END IF;
+    RETURN a / b;
+END $$
+
+DELIMITER ;
